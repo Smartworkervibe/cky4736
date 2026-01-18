@@ -27,11 +27,11 @@ class LottoBall extends HTMLElement {
   }
 
   static get observedAttributes() {
-    return ['number'];
+    return ['number', 'is-bonus'];
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
-    if (name === 'number' && oldValue !== newValue) {
+    if (oldValue !== newValue) {
       this.render();
     }
   }
@@ -48,6 +48,7 @@ class LottoBall extends HTMLElement {
   render() {
     const number = this.getAttribute('number') || '?';
     const color = this.getBallColor(number);
+    const isBonus = this.hasAttribute('is-bonus');
 
     this.shadowRoot.innerHTML = `
       <style>
@@ -67,6 +68,7 @@ class LottoBall extends HTMLElement {
           background-color: ${color};
           box-shadow: 0 4px 6px rgba(0,0,0,0.1);
           transition: transform 0.2s;
+          border: ${isBonus ? '3px dashed white' : 'none'};
         }
         .ball:hover {
           transform: scale(1.1);
@@ -80,23 +82,60 @@ class LottoBall extends HTMLElement {
 customElements.define('lotto-ball', LottoBall);
 
 const generateBtn = document.getElementById('generate-btn');
-const lottoNumbersContainer = document.getElementById('lotto-numbers');
+const lottoSetsContainer = document.getElementById('lotto-sets-container');
 
-generateBtn.addEventListener('click', generateLottoNumbers);
+generateBtn.addEventListener('click', generateLottoSets);
 
-function generateLottoNumbers() {
-  lottoNumbersContainer.innerHTML = '';
+function generateSingleLottoSet() {
   const numbers = new Set();
-  while (numbers.size < 5) {
+  while (numbers.size < 6) {
     const randomNumber = Math.floor(Math.random() * 45) + 1;
     numbers.add(randomNumber);
   }
 
-  const sortedNumbers = Array.from(numbers).sort((a, b) => a - b);
+  let bonusNumber;
+  do {
+    bonusNumber = Math.floor(Math.random() * 45) + 1;
+  } while (numbers.has(bonusNumber));
 
-  sortedNumbers.forEach(number => {
-    const ball = document.createElement('lotto-ball');
-    ball.setAttribute('number', number);
-    lottoNumbersContainer.appendChild(ball);
-  });
+  const sortedNumbers = Array.from(numbers).sort((a, b) => a - b);
+  return { mainNumbers: sortedNumbers, bonusNumber };
+}
+
+function generateLottoSets() {
+  lottoSetsContainer.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const { mainNumbers, bonusNumber } = generateSingleLottoSet();
+    
+    const setElement = document.createElement('div');
+    setElement.classList.add('lotto-set');
+    
+    const lottoContainer = document.createElement('div');
+    lottoContainer.classList.add('lotto-container');
+    
+    mainNumbers.forEach(number => {
+      const ball = document.createElement('lotto-ball');
+      ball.setAttribute('number', number);
+      lottoContainer.appendChild(ball);
+    });
+
+    const bonusDisplay = document.createElement('div');
+    bonusDisplay.classList.add('bonus-display');
+
+    const plusSign = document.createElement('span');
+    plusSign.classList.add('plus-sign');
+    plusSign.textContent = '+';
+    
+    const bonusBall = document.createElement('lotto-ball');
+    bonusBall.setAttribute('number', bonusNumber);
+    bonusBall.setAttribute('is-bonus', '');
+
+    bonusDisplay.appendChild(plusSign);
+    bonusDisplay.appendChild(bonusBall);
+    
+    setElement.appendChild(lottoContainer);
+    setElement.appendChild(bonusDisplay);
+    
+    lottoSetsContainer.appendChild(setElement);
+  }
 }

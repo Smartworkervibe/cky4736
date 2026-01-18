@@ -4,6 +4,8 @@
   --button-gradient-start: #667eea;
   --button-gradient-end: #764ba2;
   --button-text-color: white;
+  --lotto-set-bg: #ffffff;
+  --lotto-set-shadow: rgba(0, 0, 0, 0.05);
 }
 
 body {
@@ -14,6 +16,7 @@ body {
   justify-content: center;
   min-height: 100vh;
   margin: 0;
+  padding: 20px;
   background-color: var(--background-color);
   color: var(--text-color);
   transition: background-color 0.3s, color 0.3s;
@@ -24,6 +27,8 @@ body.dark-mode {
   --text-color: #f4f4f9;
   --button-gradient-start: #764ba2;
   --button-gradient-end: #667eea;
+  --lotto-set-bg: #34495e;
+  --lotto-set-shadow: rgba(0, 0, 0, 0.2);
 }
 
 h1 {
@@ -32,13 +37,42 @@ h1 {
   font-weight: 600;
 }
 
+#lotto-sets-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.lotto-set {
+  background: var(--lotto-set-bg);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px var(--lotto-set-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .lotto-container {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 15px;
-  margin-bottom: 40px;
-  min-height: 60px; /* Prevent layout shift */
+  gap: 10px;
+}
+
+.bonus-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.plus-sign {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-color);
 }
 
 #generate-btn, #theme-toggle {
