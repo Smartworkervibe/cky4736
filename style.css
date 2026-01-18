@@ -1,3 +1,11 @@
+:root {
+  --background-color: #f4f4f9;
+  --text-color: #2c3e50;
+  --button-gradient-start: #667eea;
+  --button-gradient-end: #764ba2;
+  --button-text-color: white;
+}
+
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   display: flex;
@@ -6,11 +14,20 @@ body {
   justify-content: center;
   min-height: 100vh;
   margin: 0;
-  background-color: #f4f4f9;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  --background-color: #2c3e50;
+  --text-color: #f4f4f9;
+  --button-gradient-start: #764ba2;
+  --button-gradient-end: #667eea;
 }
 
 h1 {
-  color: #2c3e50;
+  color: var(--text-color);
   margin-bottom: 30px;
   font-weight: 600;
 }
@@ -24,24 +41,25 @@ h1 {
   min-height: 60px; /* Prevent layout shift */
 }
 
-#generate-btn {
+#generate-btn, #theme-toggle {
   padding: 12px 30px;
   font-size: 18px;
   font-weight: 500;
   border: none;
   border-radius: 25px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--button-gradient-start) 0%, var(--button-gradient-end) 100%);
+  color: var(--button-text-color);
   cursor: pointer;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   transition: transform 0.2s, box-shadow 0.2s;
+  margin: 0 10px;
 }
 
-#generate-btn:hover {
+#generate-btn:hover, #theme-toggle:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
-#generate-btn:active {
+#generate-btn:active, #theme-toggle:active {
   transform: translateY(0);
 }
